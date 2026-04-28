@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  ============================================================================
+  DEPRECATED — do not use. Kept here as documentation of an approach that
+  doesn't work on modern macOS due to TCC sandbox restrictions.
+
+  See ../09-lessons-learned.md for the full debugging story. The short version:
+
+    macOS TCC blocks launchd-spawned /bin/bash from reading ~/Documents/.
+    There's no way to grant Full Disk Access to /bin/bash itself (it lives
+    on the SIP-sealed read-only system snapshot). The only workarounds are
+    to write a code-signed .app bundle, or to use cron (which has historic
+    FDA grant from Apple).
+
+  The current production setup uses cron instead. See ../03-cron-pipeline.md.
+
+  Before loading (if you really want to try anyway), replace /Users/yourname
+  with your $HOME (e.g. /Users/alice) — launchd requires absolute paths in
+  plist, $HOME is not expanded.
+  ============================================================================
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.screenpipe-process</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/yourname/.local/bin/process-screenpipe.sh</string>
+    </array>
+
+    <!-- Trigger when files appear in the unprocessed folder -->
+    <key>WatchPaths</key>
+    <array>
+        <string>/Users/yourname/Documents/Obsidian Vault/1 - unprocessed</string>
+    </array>
+
+    <!-- Minimum 5 minutes between triggers (debounce) -->
+    <key>ThrottleInterval</key>
+    <integer>300</integer>
+
+    <!-- Logging -->
+    <key>StandardOutPath</key>
+    <string>/tmp/screenpipe-process-stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/screenpipe-process-stderr.log</string>
+</dict>
+</plist>

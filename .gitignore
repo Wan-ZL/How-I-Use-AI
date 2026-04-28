@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local secrets — never commit
+*.local
+.env
+.env.*
+secrets/
+keys/
+*-key.txt
+*-secret.txt
+
+# Local logs / scratch
+*.log
+tmp/
+scratch/
+
+# If anyone accidentally drops a real vault dump here
+1 - unprocessed/
+2 - raw/
+3 - change-summary/
+4 - wiki/
