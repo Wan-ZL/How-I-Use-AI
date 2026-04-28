@@ -97,4 +97,4 @@ Active. New sections land as I formalize workflows that have proven themselves o
 
 I'm Zelin Wan, an AI/ML engineer. I build systems for myself first, then publish the ones that survive a few weeks of daily use. Most of what's here started as a problem I had — the wiki captures my own working memory, the skill runs on my own laptop, the scripts handle my own files. If a workflow only earns its place once it's proven useful for one person, the bar to publish it is whether it might be useful for one more.
 
-GitHub: [https://github.com/<username>](https://github.com/<username>)
+GitHub: [https://github.com/Wan-ZL](https://github.com/Wan-ZL)
